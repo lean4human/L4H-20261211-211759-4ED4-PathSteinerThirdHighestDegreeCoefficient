@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-211759-4ED4-PathSteinerThirdHighestDegreeCoefficient",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "The rows and columns of the two-Steiner distance matrix \\(D_2(P_n)\\) are indexed by unordered pairs of distinct vertices. The entry for two pairs is the minimum number of edges in a connected subtree of \\(P_n\\) containing their union.\n\nFor \\(1\\le j\\le n-2\\), put \\(f_j=\\{j,j+2\\}\\). Use the ordered row-space basis\n\\[\nB=(e_1,f_1,e_2,f_2,\\ldots,e_{n-2},f_{n-2},e_{n-1})\n\\]\nfor both rows and columns of the principal submatrix \\(D=D_2(P_n)[B,B]\\). Write its monic characteristic polynomial as\n\\[\n\\det(xI-D)=\\sum_{i=0}^{2n-3}a_i x^i.\n\\]\nThe conjecture asserts that for every such \\(n\\),\n\\[\na_{2n-5}=-\\frac{(n-1)(n-2)(2n^2+6n-15)}{6}.\n\\]",
+          "title": "A characteristic polynomial coefficient formula for the two-Steiner distance submatrix of a path",
+          "value": "The conjecture gives a closed formula in the number of path vertices for the signed coefficient two degrees below the leading term of the characteristic polynomial of the specified principal submatrix."
+        },
+        "zh": {
+          "statement": "二阶斯坦纳距离矩阵 \\(D_2(P_n)\\) 的行和列均以由两个不同顶点组成的无序对为索引。一个矩阵条目等于 \\(P_n\\) 中包含对应两对顶点并集的连通子树所需的最少边数。\n\n对 \\(1\\le j\\le n-2\\)，令 \\(f_j=\\{j,j+2\\}\\)。用行空间的有序基\n\\[\nB=(e_1,f_1,e_2,f_2,\\ldots,e_{n-2},f_{n-2},e_{n-1})\n\\]\n同时索引主子矩阵 \\(D=D_2(P_n)[B,B]\\) 的行和列。将其首一特征多项式写成\n\\[\n\\det(xI-D)=\\sum_{i=0}^{2n-3}a_i x^i.\n\\]\n猜想对每个这样的 \\(n\\)，都有\n\\[\na_{2n-5}=-\\frac{(n-1)(n-2)(2n^2+6n-15)}{6}.\n\\]",
+          "title": "路径二阶斯坦纳距离主子矩阵的特征多项式系数猜想",
+          "value": "猜想用路径的顶点数给出指定主子矩阵的特征多项式中次数比首项低二的带符号系数的显式公式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rakesh Jana",
+          "Iswar Mahato",
+          "Sivaramakrishnan Sivasubramanian"
+        ],
+        "locator": "Subsection Five dot Three, Conjecture Thirty on page Eighteen",
+        "path": "README.md",
+        "prior_credit": "Rakesh Jana, Iswar Mahato, and Sivaramakrishnan Sivasubramanian proposed this coefficient formula in the first arXiv version of their paper.",
+        "revision": "68ad35c4e1a90ef5240ec62df6b22042236c5841",
+        "sha256": "7cb8a023889bab6fa62ff497b7cff36f93204a2be7e2dcaa886e39b0086ea299"
+      },
+      "state": "preparing",
+      "target_digest": "27b404805de0bfaf5ef4056ba05a9960285e643ef7634bf26c18c00dabc70708"
+    }
+  }
 }
