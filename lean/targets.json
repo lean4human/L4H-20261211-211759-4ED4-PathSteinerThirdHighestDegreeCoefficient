@@ -24,6 +24,30 @@
           "value": "猜想用路径的顶点数给出指定主子矩阵的特征多项式中次数比首项低二的带符号系数的显式公式。"
         }
       },
+      "review": {
+        "boundary_cases": "Five vertices are excluded and six vertices are included. The last selected pair is the last path edge, and at the smallest allowed order the matrix has size nine with target coefficient of degree seven.",
+        "correspondence": {
+          "conclusion": "The coefficient two degrees below the monic leading term equals the negative product in the paper divided by six. The Lean goal multiplies the signed integer coefficient by six.",
+          "correspondence": "Finite zero-based indices give the stated one-based pair list, and the bounded interval infimum gives the source Steiner distance. The integer matrix uses the monic characteristic polynomial convention of Equation One.",
+          "definitions": "The path has consecutive integer labels. The ordered pair list alternates edges with pairs at distance two. Each selected matrix entry counts edges in the shortest path interval containing the union of the two pairs.",
+          "hypotheses": "The sole restriction on the path order is that it is an integer greater than five. Natural orders with the same strict bound encode exactly those orders.",
+          "reviewer": "site-review-NOXsCsxgPARJjG41kdpOtAG4XC6mb3e_6nTgMVoMSgg",
+          "scope": "The target covers the full coefficient conjecture for paths. Conjecture Twenty-Nine separately asks about maximizing indices of absolute values, and the neighboring trace identity concerns a different coefficient.",
+          "source_statement": "Conjecture Thirty on page eighteen of the first arXiv version predicts one signed characteristic polynomial coefficient for the path submatrix defined immediately after Remark Twenty-Three."
+        },
+        "dependencies": "The target uses Mathlib finite sets, natural infimum, integer matrices and characteristic polynomial coefficients. The source definitions are supplied by Equation One, the two-Steiner definition and Remark Twenty-Three.",
+        "domains": "Path orders, labels, interval endpoints and coefficient indices use natural numbers. Matrix entries and the signed coefficient identity use integers.",
+        "evidence": {
+          "audit_sha256": "5414de0a5b62e27da7551d2944387bb0f8329dd21de80aea08edfe545c1ce567",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a5365cb7bfc8577b51ce517336b43113877203dc3d68a28496191e1535a34b1c"
+        },
+        "nonvacuity": "There is an eligible path on six vertices. For every eligible order, the interval from the first to the last vertex contains each pair union and witnesses a candidate subtree length.",
+        "preparer": "site-publication-68ad35c4e1a90ef5240ec62df6b22042236c5841",
+        "reviewer": "site-review-NOXsCsxgPARJjG41kdpOtAG4XC6mb3e_6nTgMVoMSgg",
+        "source_sha256": "7cb8a023889bab6fa62ff497b7cff36f93204a2be7e2dcaa886e39b0086ea299",
+        "target_digest": "27b404805de0bfaf5ef4056ba05a9960285e643ef7634bf26c18c00dabc70708"
+      },
       "source": {
         "authors": [
           "Rakesh Jana",
@@ -36,7 +60,7 @@
         "revision": "68ad35c4e1a90ef5240ec62df6b22042236c5841",
         "sha256": "7cb8a023889bab6fa62ff497b7cff36f93204a2be7e2dcaa886e39b0086ea299"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "27b404805de0bfaf5ef4056ba05a9960285e643ef7634bf26c18c00dabc70708"
     }
   }

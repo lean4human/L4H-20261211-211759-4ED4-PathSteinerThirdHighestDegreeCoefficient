@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Five fails the strict inequality. Six satisfies it and supplies the first path required by the source.",
+      "clause": "path-order",
+      "conclusion": "Every admitted order is passed to the same basis, interval, matrix and coefficient construction.",
+      "definitions": "The labels and consecutive edges identify the path of that order up to isomorphism. The pair and interval definitions encode this labeled path directly.",
+      "dependencies": "The natural order models the number of vertices, and the labels used later are the positive integers up through that order.",
+      "hypotheses": "An integer greater than five is positive and corresponds to exactly one natural number greater than five.",
+      "nonvacuity": "There is a path on every natural order admitted by the hypothesis, starting with the six-vertex path.",
+      "quantifiers": "The first quantifier ranges over every natural path order and the implication imposes a strict lower bound.",
+      "scope_and_credit": "The three paper authors state the strict order bound explicitly in Conjecture Thirty on page eighteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first even index gives the first edge. The last odd index gives the final distance-two pair and the last even index gives the final edge. Both end at the last vertex.",
+      "clause": "ordered-pair-basis",
+      "conclusion": "The branches enumerate the source order of alternating edges and distance-two pairs followed by the final edge.",
+      "definitions": "For zero-based index twice a natural number, the branch gives an edge starting one label later. The immediately following odd index gives the distance-two pair with the same starting label.",
+      "dependencies": "The two-element finite sets encode unordered pairs, and the parity and half-index recover their order in the basis list.",
+      "hypotheses": "Since the order exceeds five, the index count is positive and the natural subtractions agree with the stated integer ranges.",
+      "nonvacuity": "For six vertices there are five edges and four distance-two pairs, giving all nine finite indices.",
+      "quantifiers": "Every zero-based index below the declared matrix size takes one branch according to its parity.",
+      "scope_and_credit": "Remark Twenty-Three of the same paper selects this ordered row-space basis to specify the rows and columns of the path submatrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If two pairs overlap, their union counts each shared vertex once. The inclusive endpoint tests also allow a pair to contain the first or last path vertex.",
+      "clause": "steiner-entries",
+      "conclusion": "Taking the natural infimum of the candidate lengths gives their minimum, which is cast to the corresponding integer matrix entry.",
+      "definitions": "A connected subtree of a path is an interval of vertex labels. Its edge count is the right endpoint minus the left endpoint.",
+      "dependencies": "The matrix entries use finite-set union and the natural infimum. Every candidate length is bounded by the number of edges of the full path.",
+      "hypotheses": "Both indexed pairs lie on the path, and the interval definition requires that both endpoints are on that same path in increasing order allowing equality.",
+      "nonvacuity": "The full path interval always contains the pair union. Its edge count is a member of the finite set of admissible lengths.",
+      "quantifiers": "For each pair of matrix indices the infimum ranges over lengths with two witnessing endpoints and requires containment of every vertex in the union.",
+      "scope_and_credit": "Page three attributes the general two-Steiner definition to Azimi and Sivasubramanian. Its restriction to this path is the matrix definition used by Conjecture Thirty.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last indexed row and the last indexed column both use the last path edge. Diagonal entries use the Steiner length of the one selected pair.",
+      "clause": "principal-submatrix",
+      "conclusion": "The integer matrix has exactly the entries of the principal submatrix of the source, in the displayed order.",
+      "definitions": "The row and column use the same ordered basis and the entry depends on the union of the two corresponding pairs, exactly as in the full distance matrix.",
+      "dependencies": "The shared finite index type fixes the matrix size. The distance definition assigns each entry independently of any spectral or peak hypothesis.",
+      "hypotheses": "The selected pairs are distinct and have endpoints among the admitted path vertices. Principal restriction uses this single selection on both axes.",
+      "nonvacuity": "At the smallest allowed order, the ordered list supplies nine indices and the square matrix has all eighty-one entries specified.",
+      "quantifiers": "The definition supplies an entry for every row index and every column index in the same finite type.",
+      "scope_and_credit": "Page fourteen defines the matrix immediately after Remark Twenty-Three, and Conjecture Thirty applies to that principal submatrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The leading coefficient is one. At order six the degree is nine and the selected degree is seven.",
+      "clause": "monic-characteristic-polynomial",
+      "conclusion": "The degree of the monic polynomial is the matrix size, so its expansion has the source exponent range from zero through that degree.",
+      "definitions": "The source defines the monic determinant with the scalar indeterminate times the identity minus the matrix. Lean uses the same characteristic polynomial and its degree-indexed coefficient operation.",
+      "dependencies": "The coefficient notation in Conjecture Thirty is the expansion of the uniquely determined polynomial. It adds no premise about roots, signs or extrema.",
+      "hypotheses": "The relevant matrix is square over the integers and has size twice the path order minus three.",
+      "nonvacuity": "The integer matrix determines a unique characteristic polynomial and therefore a coefficient for every displayed degree.",
+      "quantifiers": "For each admitted path order the polynomial is the characteristic polynomial of its one specified matrix.",
+      "scope_and_credit": "Equation One supplies the authors’ determinant convention and the page eighteen conjecture supplies the expansion for this matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At six vertices the index is seven. The coefficient is read with its sign, including at this smallest source order.",
+      "clause": "signed-coefficient",
+      "conclusion": "The right side has a leading minus sign and factors given by the order minus one, the order minus two, and twice its square plus six times the order minus fifteen. Multiplication by six is equivalent to the original rational identity.",
+      "definitions": "The coefficient index is twice the path order minus five. The integer cast allows signed arithmetic in the negative product on the right.",
+      "dependencies": "The expression uses integer operations after the cast of the order. The coefficient is integral because the matrix entries are integers.",
+      "hypotheses": "The strict order bound makes the index nonnegative and leaves it two degrees below the monic leading term.",
+      "nonvacuity": "For every admitted order the index is in the characteristic polynomial range and the nonzero denominator allows exact clearing.",
+      "quantifiers": "The displayed equality is required for every path order greater than five, with a single coefficient index determined by that order.",
+      "scope_and_credit": "This is the full standalone Conjecture Thirty of Jana, Mahato and Sivasubramanian. The adjacent peak conjecture and trace calculation have their own conclusions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a5365cb7bfc8577b51ce517336b43113877203dc3d68a28496191e1535a34b1c",
+  "repository": "lean4human/L4H-20261211-211759-4ED4-PathSteinerThirdHighestDegreeCoefficient",
+  "reviewer_operation": "site-review-NOXsCsxgPARJjG41kdpOtAG4XC6mb3e_6nTgMVoMSgg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture Thirty on printed and PDF page eighteen is a standalone universal coefficient equality. Equation One, the pair and distance definitions on pages two and three, and Remark Twenty-Three and the following matrix definition on page fourteen determine its objects. The exact source clauses cover the path order, ordered pairs, tree intervals, principal restriction, monic polynomial and signed coefficient. The polynomial expansion fixes the coefficients directly and adds no further hypotheses.",
+  "source_digest": "7cb8a023889bab6fa62ff497b7cff36f93204a2be7e2dcaa886e39b0086ea299",
+  "target_id": "proposition"
+}
