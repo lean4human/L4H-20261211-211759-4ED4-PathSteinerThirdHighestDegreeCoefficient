@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(n\\) be an integer with \\(n>5\\). Let \\(P_n\\) be the path with vertices \\(1,\\ldots,n\\) and edges \\(e_i=\\{i,i+1\\}\\) for \\(1\\le i\\le n-1\\).",
+      "id": "path-order",
+      "lean_fragment": "  ∀ n : ℕ, 5 < n →\n    let basis : Fin (2 * n - 3) → Finset ℕ := fun t =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For \\(1\\le j\\le n-2\\), put \\(f_j=\\{j,j+2\\}\\). Use the ordered row-space basis\n\\[\nB=(e_1,f_1,e_2,f_2,\\ldots,e_{n-2},f_{n-2},e_{n-1})\n\\]",
+      "id": "ordered-pair-basis",
+      "lean_fragment": "    let basis : Fin (2 * n - 3) → Finset ℕ := fun t =>\n      if t.val % 2 = 0 then\n        {t.val / 2 + 1, t.val / 2 + 2}\n      else\n        {t.val / 2 + 1, t.val / 2 + 3}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The rows and columns of the two-Steiner distance matrix \\(D_2(P_n)\\) are indexed by unordered pairs of distinct vertices. The entry for two pairs is the minimum number of edges in a connected subtree of \\(P_n\\) containing their union.",
+      "id": "steiner-entries",
+      "lean_fragment": "    let steiner : Finset ℕ → ℕ := fun vertices =>\n      sInf {k | ∃ a b : ℕ, 1 ≤ a ∧ a ≤ b ∧ b ≤ n ∧ b - a = k ∧\n        ∀ v ∈ vertices, a ≤ v ∧ v ≤ b}\n    let matrix : Matrix (Fin (2 * n - 3)) (Fin (2 * n - 3)) ℤ :=\n      fun t u => (steiner (basis t ∪ basis u) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for both rows and columns of the principal submatrix \\(D=D_2(P_n)[B,B]\\). Write its monic characteristic polynomial as",
+      "id": "principal-submatrix",
+      "lean_fragment": "    let matrix : Matrix (Fin (2 * n - 3)) (Fin (2 * n - 3)) ℤ :=\n      fun t u => (steiner (basis t ∪ basis u) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for both rows and columns of the principal submatrix \\(D=D_2(P_n)[B,B]\\). Write its monic characteristic polynomial as\n\\[\n\\det(xI-D)=\\sum_{i=0}^{2n-3}a_i x^i.\n\\]",
+      "id": "monic-characteristic-polynomial",
+      "lean_fragment": "    6 * matrix.charpoly.coeff (2 * n - 5) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every such \\(n\\),\n\\[\na_{2n-5}=-\\frac{(n-1)(n-2)(2n^2+6n-15)}{6}.\n\\]",
+      "id": "signed-coefficient",
+      "lean_fragment": "    let nInt : ℤ := (n : ℤ)\n    6 * matrix.charpoly.coeff (2 * n - 5) =\n      -((nInt - 1) * (nInt - 2) * (2 * nInt ^ 2 + 6 * nInt - 15))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-68ad35c4e1a90ef5240ec62df6b22042236c5841",
+  "reading": {
+    "en": {
+      "contribution": "The formalization specifies the ordered list of unordered vertex pairs and the minimum subtree lengths used to form the matrix. Its integer equality expresses the predicted coefficient exactly after clearing the denominator of six.",
+      "credit": "Rakesh Jana, Iswar Mahato, and Sivaramakrishnan Sivasubramanian proposed the coefficient formula as Conjecture Thirty in the first arXiv version of their paper in 2024. They attribute the two-Steiner distance matrix definition to A. Azimi and Sivaramakrishnan Sivasubramanian.",
+      "motivation": "The conjecture predicts the signed coefficient two degrees below the leading term using only the number of vertices in the path. The polynomial belongs to the specified principal submatrix of the two-Steiner distance matrix.",
+      "statement": "The rows and columns of the two-Steiner distance matrix \\(D_2(P_n)\\) are indexed by unordered pairs of distinct vertices. The entry for two pairs is the minimum number of edges in a connected subtree of \\(P_n\\) containing their union.\n\nFor \\(1\\le j\\le n-2\\), put \\(f_j=\\{j,j+2\\}\\). Use the ordered row-space basis\n\\[\nB=(e_1,f_1,e_2,f_2,\\ldots,e_{n-2},f_{n-2},e_{n-1})\n\\]\nfor both rows and columns of the principal submatrix \\(D=D_2(P_n)[B,B]\\). Write its monic characteristic polynomial as\n\\[\n\\det(xI-D)=\\sum_{i=0}^{2n-3}a_i x^i.\n\\]\nThe conjecture asserts that for every such \\(n\\),\n\\[\na_{2n-5}=-\\frac{(n-1)(n-2)(2n^2+6n-15)}{6}.\n\\]",
+      "title": "A characteristic polynomial coefficient formula for the two-Steiner distance submatrix of a path"
+    },
+    "zh": {
+      "contribution": "形式化明确指定矩阵所用的无序顶点对及其排列顺序，并以连通子树的最少边数定义矩阵条目。清除分母六后，得到与原系数公式等价的精确整数等式。",
+      "credit": "拉凯什·贾纳、伊斯瓦尔·马哈托和西瓦拉马克里希南·西瓦苏布拉马尼安在二〇二四年预印本初版提出该系数公式，列为猜想三十。论文将二阶斯坦纳距离矩阵的定义归于阿齐米和西瓦苏布拉马尼安。",
+      "motivation": "猜想仅用路径的顶点数来确定指定主子矩阵的特征多项式中次数比首项低二的带符号系数。该主子矩阵取自路径的二阶斯坦纳距离矩阵。",
+      "statement": "二阶斯坦纳距离矩阵 \\(D_2(P_n)\\) 的行和列均以由两个不同顶点组成的无序对为索引。一个矩阵条目等于 \\(P_n\\) 中包含对应两对顶点并集的连通子树所需的最少边数。\n\n对 \\(1\\le j\\le n-2\\)，令 \\(f_j=\\{j,j+2\\}\\)。用行空间的有序基\n\\[\nB=(e_1,f_1,e_2,f_2,\\ldots,e_{n-2},f_{n-2},e_{n-1})\n\\]\n同时索引主子矩阵 \\(D=D_2(P_n)[B,B]\\) 的行和列。将其首一特征多项式写成\n\\[\n\\det(xI-D)=\\sum_{i=0}^{2n-3}a_i x^i.\n\\]\n猜想对每个这样的 \\(n\\)，都有\n\\[\na_{2n-5}=-\\frac{(n-1)(n-2)(2n^2+6n-15)}{6}.\n\\]",
+      "title": "路径二阶斯坦纳距离主子矩阵的特征多项式系数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-211759-4ED4-PathSteinerThirdHighestDegreeCoefficient",
+  "review_scope": {
+    "boundary_cases": "Five vertices are excluded and six vertices are included. The last selected pair is the last path edge, and at the smallest allowed order the matrix has size nine with target coefficient of degree seven.",
+    "correspondence": {
+      "conclusion": "The coefficient two degrees below the monic leading term equals the negative product in the paper divided by six. The Lean goal multiplies the signed integer coefficient by six.",
+      "correspondence": "Finite zero-based indices give the stated one-based pair list, and the bounded interval infimum gives the source Steiner distance. The integer matrix uses the monic characteristic polynomial convention of Equation One.",
+      "definitions": "The path has consecutive integer labels. The ordered pair list alternates edges with pairs at distance two. Each selected matrix entry counts edges in the shortest path interval containing the union of the two pairs.",
+      "hypotheses": "The sole restriction on the path order is that it is an integer greater than five. Natural orders with the same strict bound encode exactly those orders.",
+      "reviewer": "site-review-NOXsCsxgPARJjG41kdpOtAG4XC6mb3e_6nTgMVoMSgg",
+      "scope": "The target covers the full coefficient conjecture for paths. Conjecture Twenty-Nine separately asks about maximizing indices of absolute values, and the neighboring trace identity concerns a different coefficient.",
+      "source_statement": "Conjecture Thirty on page eighteen of the first arXiv version predicts one signed characteristic polynomial coefficient for the path submatrix defined immediately after Remark Twenty-Three."
+    },
+    "dependencies": "The target uses Mathlib finite sets, natural infimum, integer matrices and characteristic polynomial coefficients. The source definitions are supplied by Equation One, the two-Steiner definition and Remark Twenty-Three.",
+    "domains": "Path orders, labels, interval endpoints and coefficient indices use natural numbers. Matrix entries and the signed coefficient identity use integers.",
+    "nonvacuity": "There is an eligible path on six vertices. For every eligible order, the interval from the first to the last vertex contains each pair union and witnesses a candidate subtree length.",
+    "preparer": "site-publication-68ad35c4e1a90ef5240ec62df6b22042236c5841",
+    "reviewer": "site-review-NOXsCsxgPARJjG41kdpOtAG4XC6mb3e_6nTgMVoMSgg",
+    "source_sha256": "7cb8a023889bab6fa62ff497b7cff36f93204a2be7e2dcaa886e39b0086ea299",
+    "target_digest": "27b404805de0bfaf5ef4056ba05a9960285e643ef7634bf26c18c00dabc70708"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rakesh Jana",
+      "Iswar Mahato",
+      "Sivaramakrishnan Sivasubramanian"
+    ],
+    "locator": "Subsection Five dot Three, Conjecture Thirty on page Eighteen",
+    "path": "README.md",
+    "prior_credit": "Rakesh Jana, Iswar Mahato, and Sivaramakrishnan Sivasubramanian proposed this coefficient formula in the first arXiv version of their paper.",
+    "revision": "68ad35c4e1a90ef5240ec62df6b22042236c5841",
+    "sha256": "7cb8a023889bab6fa62ff497b7cff36f93204a2be7e2dcaa886e39b0086ea299"
+  },
+  "source_digest": "7cb8a023889bab6fa62ff497b7cff36f93204a2be7e2dcaa886e39b0086ea299",
+  "sources": {
+    "README.md": {
+      "sha256": "7cb8a023889bab6fa62ff497b7cff36f93204a2be7e2dcaa886e39b0086ea299"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 5 < n →\n    let basis : Fin (2 * n - 3) → Finset ℕ := fun t =>\n      if t.val % 2 = 0 then\n        {t.val / 2 + 1, t.val / 2 + 2}\n      else\n        {t.val / 2 + 1, t.val / 2 + 3}\n    let steiner : Finset ℕ → ℕ := fun vertices =>\n      sInf {k | ∃ a b : ℕ, 1 ≤ a ∧ a ≤ b ∧ b ≤ n ∧ b - a = k ∧\n        ∀ v ∈ vertices, a ≤ v ∧ v ≤ b}\n    let matrix : Matrix (Fin (2 * n - 3)) (Fin (2 * n - 3)) ℤ :=\n      fun t u => (steiner (basis t ∪ basis u) : ℤ)\n    let nInt : ℤ := (n : ℤ)\n    6 * matrix.charpoly.coeff (2 * n - 5) =\n      -((nInt - 1) * (nInt - 2) * (2 * nInt ^ 2 + 6 * nInt - 15))\n",
+    "state": "preparing",
+    "target_digest": "27b404805de0bfaf5ef4056ba05a9960285e643ef7634bf26c18c00dabc70708"
+  },
+  "target_id": "proposition"
+}
